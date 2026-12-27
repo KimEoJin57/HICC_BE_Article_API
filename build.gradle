@@ -1,0 +1,42 @@
+plugins {
+	id 'java' //Java 코드 컴파일 및 테스트
+	id 'org.springframework.boot' version '4.2.1' //Spring Boot 실행 및 패키징
+	id 'io.spring.dependency-management' version '1.1.7' //라이브러리 버전 관리
+}
+
+//프로젝트 정보
+group = 'com.hicc'
+version = '0.0.1-SNAPSHOT'
+
+//프로젝트를 컴파일할 때 Java 21 도구 체인을 사용하도록 지정하는 코드임
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+//Gradle이 필요한 라이브러리를 어디에서 다운로드할지 지정
+//Maven Central : Java 라이브러리들이 저장되어 있는 대표적인 공개 저장소
+repositories {
+	mavenCentral()
+}
+/*
+implementation : 컴파일 및 실행에 필요한 라이브러리
+runtimeOnly	: 실행 시 필요한 라이브러리
+testImplementation	: 테스트 코드의 컴파일 및 실행에 필요한 라이브러리
+testRuntimeOnly	: 테스트 실행 시 필요한 라이브러리
+ */
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	runtimeOnly 'com.mysql:mysql-connector-j'
+	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
